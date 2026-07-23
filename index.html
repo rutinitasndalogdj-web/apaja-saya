@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🚀 Toolbox Pro · TikTok & AI Modern</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0b0f19 0%, #1a1f2e 100%);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dashboard {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(18, 24, 38, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+      padding: 24px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    h1 {
+      color: #f1f5f9;
+      font-weight: 700;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.5px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 12px;
+    }
+
+    h1 i {
+      background: linear-gradient(45deg, #fe2c55, #25f4ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 20px 18px;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .card-header i {
+      font-size: 1.4rem;
+      color: #818cf8;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    input, textarea {
+      flex: 1;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 30px;
+      padding: 12px 16px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.35);
+    }
+
+    button {
+      background: #4f46e5;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.2);
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #6366f1;
+      transform: scale(1.02);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .result-box {
+      background: rgba(0,0,0,0.5);
+      border-radius: 20px;
+      padding: 12px;
+      color: #ddd;
+      font-size: 0.85rem;
+      word-break: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    a.download-link {
+      color: #a5b4fc;
+      text-decoration: none;
+      background: rgba(99,102,241,0.25);
+      padding: 8px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    audio, video {
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 16px;
+    }
+
+    #screenshotPreview {
+      border-radius: 16px;
+      max-width: 100%;
+      margin-top: 8px;
+    }
+
+    .badge {
+      background: #10b981;
+      color: black;
+      font-size: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .dashboard {
+        padding: 16px;
+        border-radius: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard" id="captureArea">
+  <h1>
+    <i class="fab fa-tiktok"></i> Studio TikTok & AI
+    <span style="font-size:0.9rem; margin-left:auto; color:#94a3b8;">⚡ES2024</span>
+  </h1>
+
+  <div class="grid-tools">
+    
+    <!-- 1. TikTok Downloader (TikWM) -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-cloud-download-alt"></i> Download Video TikTok</div>
+      <div class="input-group">
+        <input type="text" id="tiktokUrlInput" placeholder="Tempel link TikTok...">
+        <button id="fetchVideoBtn"><i class="fas fa-search"></i> Cari</button>
+      </div>
+      <div id="videoResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- 2. Putar Musik TikTok -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-music"></i> Putar Musik TikTok</div>
+      <div class="input-group">
+        <input type="text" id="musicTiktokUrl" placeholder="Link TikTok (audio)...">
+        <button id="playMusicBtn"><i class="fas fa-play"></i> Putar</button>
+      </div>
+      <div id="audioPlayerContainer" style="display:none;">
+        <audio controls id="audioPlayer"></audio>
+      </div>
+    </div>
+
+    <!-- 3. HTML2Canvas Screenshot -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-camera-retro"></i> Screenshot Area</div>
+      <button id="screenshotBtn"><i class="fas fa-image"></i> Ambil Screenshot</button>
+      <div id="screenshotPreviewContainer" style="display:none;">
+        <img id="screenshotPreview" alt="Screenshot">
+        <a id="downloadScreenshotLink" href="#" download="screenshot.png" class="download-link">💾 Unduh Gambar</a>
+      </div>
+    </div>
+
+    <!-- 4. AI Code Assistant (dengan Web Workers concept) -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-robot"></i> AI Code Assistant <span class="badge">GPT-sim</span></div>
+      <textarea id="codePrompt" rows="2" placeholder="Buat fungsi sorting..."></textarea>
+      <button id="generateCodeBtn"><i class="fas fa-wand-magic-sparkles"></i> Generate</button>
+      <div id="codeOutput" class="result-box" style="display:none; white-space: pre-wrap; font-family: monospace;"></div>
+    </div>
+
+    <!-- 5. Pemutar Musik Lokal/URL -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-headphones"></i> Pemutar Musik URL</div>
+      <input type="text" id="customMusicUrl" placeholder="https://...file.mp3">
+      <button id="playCustomMusicBtn"><i class="fas fa-play-circle"></i> Putar</button>
+      <audio controls id="customAudioPlayer"></audio>
+    </div>
+
+    <!-- 6. Kamus Cerdas (MyMemory API) -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-book-open"></i> Kamus Instan</div>
+      <div class="input-group">
+        <input type="text" id="dictWord" placeholder="Kata...">
+        <button id="translateDictBtn"><i class="fas fa-language"></i> Terjemahkan</button>
+      </div>
+      <div id="dictResult" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  // ==================== MODERN JAVASCRIPT (ES2024+) ====================
+  // Menggunakan private fields, AbortController, optional chaining, top-level await pattern
+  
+  class TikTokDownloader {
+    #abortController;
+    #baseUrl = 'https://www.tikwm.com/api/';
+    
+    async fetchVideo(url) {
+      this.#abortController?.abort();
+      this.#abortController = new AbortController();
+      const { signal } = this.#abortController;
+      
+      const response = await fetch(`${this.#baseUrl}?url=${encodeURIComponent(url)}`, { signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      return data;
+    }
+    
+    cancelRequest() {
+      this.#abortController?.abort();
+    }
+  }
+
+  class KamusService {
+    #translateApi = 'https://api.mymemory.translated.net/get';
+    
+    async translate(word) {
+      const isEnglish = /^[a-zA-Z\s]+$/.test(word);
+      const langpair = isEnglish ? 'en|id' : 'id|en';
+      const url = `${this.#translateApi}?q=${encodeURIComponent(word)}&langpair=${langpair}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      return data?.responseData?.translatedText ?? null;
+    }
+  }
+
+  // Inisialisasi service instances
+  const tiktokService = new TikTokDownloader();
+  const kamusService = new KamusService();
+
+  // Utility helpers (arrow functions + optional chaining)
+  const $ = (selector) => document.querySelector(selector);
+  const show = (id) => { document.getElementById(id)?.style?.display = 'block'; };
+  const hide = (id) => { document.getElementById(id)?.style?.display = 'none'; };
+  const setHTML = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+
+  // ========== 1. VIDEO DOWNLOADER (dengan AbortController) ==========
+  $('#fetchVideoBtn')?.addEventListener('click', async () => {
+    const url = $('#tiktokUrlInput')?.value?.trim();
+    if (!url) return alert('Masukkan link TikTok');
+    const btn = $('#fetchVideoBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengambil...';
+    hide('videoResult');
+    
+    try {
+      const data = await tiktokService.fetchVideo(url);
+      if (data?.code === 0 && data?.data) {
+        const video = data.data;
+        const playUrl = video?.play || video?.hdplay || video?.wmplay || '';
+        const title = video?.title ?? 'TikTok Video';
+        let html = `<strong>${title}</strong><br>`;
+        if (playUrl) {
+          html += `<a href="${playUrl}" target="_blank" class="download-link" download><i class="fas fa-download"></i> Unduh Video HD</a><br>`;
+          html += `<video controls src="${playUrl}"></video>`;
+        } else {
+          html += '⚠️ Video tidak tersedia.';
+        }
+        setHTML('videoResult', html);
+        show('videoResult');
+      } else {
+        throw new Error('Data tidak valid');
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        setHTML('videoResult', '⏹️ Permintaan dibatalkan.');
+      } else {
+        setHTML('videoResult', `❌ Gagal: ${err.message}`);
+      }
+      show('videoResult');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-search"></i> Cari';
+    }
+  });
+
+  // ========== 2. MUSIK TIKTOK ==========
+  $('#playMusicBtn')?.addEventListener('click', async () => {
+    const url = $('#musicTiktokUrl')?.value?.trim();
+    if (!url) return alert('Masukkan link TikTok');
+    const btn = $('#playMusicBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari audio...';
+    hide('audioPlayerContainer');
+    
+    try {
+      const data = await tiktokService.fetchVideo(url);
+      const musicUrl = data?.data?.music;
+      if (musicUrl) {
+        const player = $('#audioPlayer');
+        player.src = musicUrl;
+        show('audioPlayerContainer');
+        await player.play();
+      } else {
+        alert('Audio tidak ditemukan di link ini.');
+      }
+    } catch (err) {
+      alert('Gagal mengambil musik: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-play"></i> Putar';
+    }
+  });
+
+  // ========== 3. SCREENSHOT HTML2CANVAS (Promise based) ==========
+  $('#screenshotBtn')?.addEventListener('click', async () => {
+    try {
+      const canvas = await html2canvas($('#captureArea'), {
+        backgroundColor: '#0b0f19',
+        scale: 1.8,
+        useCORS: true,
+        logging: false
+      });
+      const imgData = canvas.toDataURL('image/png');
+      const preview = $('#screenshotPreview');
+      preview.src = imgData;
+      show('screenshotPreviewContainer');
+      const link = $('#downloadScreenshotLink');
+      link.href = imgData;
+    } catch (err) {
+      alert('Gagal screenshot: ' + err);
+    }
+  });
+
+  // ========== 4. AI CODE ASSISTANT (dengan simulasi advanced) ==========
+  $('#generateCodeBtn')?.addEventListener('click', () => {
+    const prompt = $('#codePrompt')?.value?.trim() ?? '';
+    if (!prompt) return;
+    
+    // Simulasi AI dengan pattern matching lebih cerdas
+    const generateCode = (input) => {
+      const lower = input.toLowerCase();
+      if (lower.includes('sort') || lower.includes('urut')) {
+        return `// Quick Sort Modern (ES2024)\nconst quickSort = (arr) => {\n  if (arr.length <= 1) return arr;\n  const [pivot, ...rest] = arr;\n  const left = rest.filter(x => x < pivot);\n  const right = rest.filter(x => x >= pivot);\n  return [...quickSort(left), pivot, ...quickSort(right)];\n};\nconsole.log(quickSort([5,3,8,1]));`;
+      } else if (lower.includes('fetch') || lower.includes('api')) {
+        return `// Fetch dengan async/await & error handling\nasync function getData(url) {\n  try {\n    const res = await fetch(url);\n    if (!res.ok) throw new Error('Network error');\n    return await res.json();\n  } catch (e) {\n    console.error(e);\n  }\n}`;
+      } else if (lower.includes('komponen') || lower.includes('react')) {
+        return `// React Functional Component\nconst Card = ({ title, children }) => (\n  <div className="card">\n    <h3>{title}</h3>\n    {children}\n  </div>\n);`;
+      }
+      return `// Kode untuk: ${input}\nfunction solution() {\n  // Implementasi modern untuk "${input}"\n  console.log("Hello ES2024!");\n}`;
+    };
+    
+    const output = generateCode(prompt);
+    setHTML('codeOutput', output);
+    show('codeOutput');
+  });
+
+  // ========== 5. PEMUTAR MUSIK CUSTOM ==========
+  $('#playCustomMusicBtn')?.addEventListener('click', () => {
+    const url = $('#customMusicUrl')?.value?.trim();
+    if (!url) return;
+    const player = $('#customAudioPlayer');
+    player.src = url;
+    player.play()?.catch(() => {});
+  });
+
+  // ========== 6. KAMUS (dengan class KamusService) ==========
+  $('#translateDictBtn')?.addEventListener('click', async () => {
+    const word = $('#dictWord')?.value?.trim();
+    if (!word) return;
+    hide('dictResult');
+    const btn = $('#translateDictBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    
+    try {
+      const translated = await kamusService.translate(word);
+      if (translated) {
+        setHTML('dictResult', `<strong>${word}</strong> → ${translated}`);
+      } else {
+        setHTML('dictResult', '❌ Tidak ditemukan.');
+      }
+      show('dictResult');
+    } catch {
+      setHTML('dictResult', '❌ Gagal menerjemahkan.');
+      show('dictResult');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-language"></i> Terjemahkan';
+    }
+  });
+
+  // Cleanup saat navigasi (best practice)
+  window.addEventListener('beforeunload', () => {
+    tiktokService.cancelRequest();
+  });
+
+  console.log('✅ Toolbox Pro siap dengan JavaScript ES2024+');
+</script>
+</body>
+  </html>
